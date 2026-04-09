@@ -15,7 +15,9 @@
 
 
 #include <locale>
-#include "boost/algorithm/string.hpp"
+#include <algorithm>
+#include <string>
+
 #include "core/path.hpp"
 #include "core/exception.hpp"
 #include "core/config.hpp"
@@ -24,6 +26,26 @@
 
 namespace RHVoice
 {
+  // 🔧 helper: to_lower
+  static std::string to_lower_copy(const std::string& input)
+  {
+    std::string result = input;
+    std::transform(result.begin(), result.end(), result.begin(),
+                   [](unsigned char c){ return std::tolower(c); });
+    return result;
+  }
+
+  // 🔧 helper: replace all
+  static std::string replace_all_copy(std::string str, const std::string& from, const std::string& to)
+  {
+    size_t start_pos = 0;
+    while((start_pos = str.find(from, start_pos)) != std::string::npos) {
+      str.replace(start_pos, from.length(), to);
+      start_pos += to.length();
+    }
+    return str;
+  }
+
   voice::voice(const voice_info& info_):
     info(info_),
     engine_pool(info_)
@@ -72,7 +94,8 @@ namespace RHVoice
     if(voice_id.is_set(true))
       id=voice_id;
     else {
-      id=boost::replace_all_copy(boost::to_lower_copy(name.get(), std::locale::classic()), "-", "_");
+      std::string tmp = to_lower_copy(name.get());
+      id = replace_all_copy(tmp, "-", "_");
     }
     if(!language_name.is_set())
       throw file_format_error("Voice language is not set");

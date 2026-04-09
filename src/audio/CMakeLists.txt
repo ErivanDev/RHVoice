@@ -36,6 +36,9 @@ if(WITH_PORTAUDIO)
 endif()
 
 add_library(RHVoice_audio SHARED "${SOURCES}")
+
+target_link_libraries(RHVoice_audio RHVoice_core)
+
 set_target_properties(RHVoice_audio PROPERTIES VERSION "${RHVOICE_VERSION}" SOVERSION "${RHVOICE_VERSION_MAJOR}")
 harden("RHVoice_audio")
 add_sanitizers("RHVoice_audio")

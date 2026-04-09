@@ -32,6 +32,11 @@ else()
 	list(REMOVE_ITEM SRCFILES "${CMAKE_CURRENT_SOURCE_DIR}/mage_hts_engine_impl.cpp")
 endif()
 
+add_definitions(
+    -DDATA_PATH=\"/sdcard/RHVoice/data\"
+    -DCONFIG_PATH=\"/sdcard/RHVoice/config\"
+)
+
 add_library(RHVoice_core SHARED "${SRCFILES}")
 set_target_properties(RHVoice_core PROPERTIES VERSION "${RHVOICE_VERSION}" SOVERSION "${RHVOICE_VERSION_MAJOR}")
 set(libs2link "libhts_engine")
